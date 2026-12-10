@@ -1,0 +1,25 @@
+TARGET: demo.longmowork.top
+SOURCE: https://github.com/longmo666/xifeng-prototype-new
+COMMIT: bb9a2891cdca5781173d42051af300bf7e5aba43
+
+DEPLOYMENT CHANGES
+- Nginx root: /opt/xifeng-prototype/figma-make-crm/dist
++ Nginx root: /opt/xifeng-prototype-new/current/dist
+
+- Unknown /api paths fell through to the old static index.html.
++ /api/ proxies to the local annotation service on 127.0.0.1:4173.
+
+- No xifeng-portal.service existed.
++ xifeng-portal.service runs server/annotations-server.cjs as www-data.
+
+- No independent annotation persistence directory existed.
++ /var/lib/xifeng-portal/annotations.json stores 96 shared annotations outside releases.
+
+- The old site had no release pointer.
++ /opt/xifeng-prototype-new/current points to the exact Git commit release.
+
+HASH CHANGES
+- public index sha256: 27abb03718919562b7f4376c745a8acad45e35d73eeba924ce60ad7a6af86ba3
++ public index sha256: 7bd5f869d5be9ebcaad608a327015f1dde05d589c30b78a4c3c0244eebcabb64
+- nginx config sha256: 8c338b467279419f996a774b349e1505ca609c56a138d3963f60aee7e18c923a
++ nginx config sha256: 4cd548eba6de1dc5a472b608b314e1b014c8fd80855645d50193a8cf85338c8a

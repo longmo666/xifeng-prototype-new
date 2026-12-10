@@ -1,0 +1,63 @@
+TARGET=demo.longmowork.top
+SERVER=43.153.158.248
+BRANCH=main
+COMMIT=bb9a2891cdca5781173d42051af300bf7e5aba43
+RELEASE=/opt/xifeng-prototype-new/releases/bb9a2891cdca5781173d42051af300bf7e5aba43
+BACKUP=/opt/xifeng-prototype-new/backups/20261210-173948
+
+ARTIFACTS
+MODIFIED_FILE=/Users/longmo/Documents/西凤/原型/新版原型/portal/deployment-records/20261210-173948/MODIFIED_FILE
+DIFF_FILE=/Users/longmo/Documents/西凤/原型/新版原型/portal/deployment-records/20261210-173948/DIFF_FILE
+VERIFICATION=/Users/longmo/Documents/西凤/原型/新版原型/portal/deployment-records/20261210-173948/VERIFICATION.txt
+ROLLBACK=/Users/longmo/Documents/西凤/原型/新版原型/portal/deployment-records/20261210-173948/ROLLBACK.sh
+
+BASELINE
+command: curl -sS -o /tmp/xifeng-api-baseline.out -w 'HTTP=%{http_code} TYPE=%{content_type}\n' https://demo.longmowork.top/api/annotations
+input: the pre-deployment public annotation API path.
+literal output: HTTP=200 TYPE=text/html
+exit status: 0
+result: the old Nginx fallback returned the Figma HTML page instead of an annotation API response.
+baseline index sha256: 27abb03718919562b7f4376c745a8acad45e35d73eeba924ce60ad7a6af86ba3
+
+MODIFIED GITHUB
+command: git push -u origin main
+input: root commit bb9a2891cdca5781173d42051af300bf7e5aba43 with 543 project files.
+literal output: [new branch] main -> main
+literal output: branch 'main' set up to track 'origin/main'.
+exit status: 0
+result: source code and production configuration were pushed to longmo666/xifeng-prototype-new.
+
+MODIFIED SERVER
+command: clone commit bb9a2891cdca5781173d42051af300bf7e5aba43, upload dist, switch /opt/xifeng-prototype-new/current, start xifeng-portal.service, validate and reload Nginx.
+input: current dist, deploy/xifeng-portal.service, deploy/nginx-demo.longmowork.top.conf and 96 annotations.
+literal output: API_ANNOTATIONS=96
+literal output: nginx: configuration file /etc/nginx/nginx.conf test is successful
+literal output: RELEASE=/opt/xifeng-prototype-new/releases/bb9a2891cdca5781173d42051af300bf7e5aba43
+literal output: SERVICE=active
+exit status: 0
+result: the release is active and the previous Nginx configuration is preserved in the backup directory.
+
+MODIFIED PUBLIC
+command: public curl checks, Playwright browser navigation and temporary annotation API CRUD against https://demo.longmowork.top/.
+input: root, web.html, CRM, dealer, SFA, terminal and /api/annotations.
+literal output: ROOT=200
+literal output: WEB=200
+literal output: CRM=200
+literal output: DEALER=200
+literal output: SFA=200
+literal output: TERMINAL=200
+literal output: API=96
+literal output: PUBLIC_BROWSER_OK root web crm menu
+literal output: PUBLIC_API_CRUD_OK create=201 update=200 read=200 delete=200 missing=404
+exit status: 0
+result: the public Portal, Web CRM, three mini-program previews and shared annotation CRUD are operational.
+
+ROLLBACK
+command: ./ROLLBACK.sh /tmp/xifeng-rollback-test.m5FJGV
+input: an isolated copy containing the modified Nginx/service/current state and the saved pre-deployment backup.
+literal output: Rollback restored deployment state before 20261210-173948.
+literal output: ROLLBACK_NGINX=restored
+literal output: ROLLBACK_CURRENT=removed
+literal output: ROLLBACK_SERVICE=removed
+exit status: 0
+restored behavior/status: the previous Nginx configuration was restored; the current release link and xifeng-portal service file were removed because neither existed before this first deployment.
