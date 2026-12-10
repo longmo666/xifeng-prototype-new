@@ -75,7 +75,7 @@ export default {
           rowData.type = rowData.customName;
         }
         rowData.functionCode = this.formConfig.functionCode;
-        rowData.id = rowData.id.indexOf('row_') === '-1' ? rowData.id : '';
+        rowData.id = String(rowData.id || '').startsWith('row_') ? '' : rowData.id;
         params.push(rowData);
       });
       params = params.map((v) => {

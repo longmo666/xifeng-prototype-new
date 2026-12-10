@@ -6,6 +6,7 @@ public/crm-system/
 __pycache__/
 server/data/*.tmp
 server/data/annotations.json
+server/data/crm.sqlite*
 .migration-backup/
 .verification/
 MODIFIED_FILE

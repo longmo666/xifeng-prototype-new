@@ -20,6 +20,11 @@ Object.keys(entries).forEach((key) => {
 });
 
 module.exports = {
+  devServer: {
+    before(app) {
+      app.get('/api/crm-workspace', (req, res) => res.json({ mode: 'offline-development' }));
+    },
+  },
   pages,
   publicPath: './',
   productionSourceMap: false,

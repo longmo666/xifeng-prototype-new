@@ -12,6 +12,7 @@ Environment=HOST=127.0.0.1
 Environment=PORT=4173
 Environment=STATIC_ROOT=/opt/xifeng-prototype-new/current/dist
 Environment=ANNOTATION_DATA_FILE=/var/lib/xifeng-portal/annotations.json
+EnvironmentFile=-/etc/xifeng-portal/crm-editor.env
 ExecStart=/usr/local/bin/node /opt/xifeng-prototype-new/current/server/annotations-server.cjs
 Restart=on-failure
 RestartSec=3

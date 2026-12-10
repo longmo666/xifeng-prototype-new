@@ -1,4 +1,5 @@
-// Offline transport for the original request wrapper. No request leaves the prototype.
+import { workspace, initializeWorkspace, saveWorkspace } from './workspace';
+
 const KEY = 'xifeng:original-system:v1';
 const copy = value => JSON.parse(JSON.stringify(value));
 const enabled = value => value === true || value === 1 || value === '1' || value === 'true' || value === 'Y';
@@ -67,10 +68,14 @@ function configuredButton(raw, owner, functionCode) {
   };
 }
 
-function configuredFormField(field) {
+function configuredFormField(field, listFallback) {
   return {
     ...field,
-    type: field.formControl || field.type || 'input',
+    type: listFallback ? field.formControl || 'input' : field.type || 'input',
+    ...(listFallback ? {
+      width: 12, editableInCreate: 'true', editableInEdit: 'true',
+      visibleInEdit: 'true', visibleInLook: 'true',
+    } : {}),
     visible: field.visible == null ? true : enabled(field.visible),
     required: enabled(field.required),
   };
@@ -102,8 +107,12 @@ function seed() {
   };
 }
 function read() {
+  if (workspace.shared) return workspace.data;
   const raw = localStorage.getItem(KEY);
   return raw === null ? seed() : JSON.parse(raw);
+}
+export function loadWorkspace() {
+  return initializeWorkspace(seed, KEY);
 }
 export const storageKey = KEY;
 export function initializeUser() {
@@ -150,16 +159,21 @@ function handle(db, resource, action, p, menuCode) {
   if (resource === 'mdmtableconfig') {
     const template = db.mdmfunctionsub.find(isTemplate);
     const fields = db.mdmcolumnconfig.filter(isTemplate);
-    if (action === 'form/query') return fields.map(configuredFormField);
+    if (action === 'form/query') {
+      const listFallback = template && String(template.functionType) === '1';
+      return fields.filter(f => !listFallback || !f.field.startsWith('checkType'))
+        .map(f => configuredFormField(f, listFallback));
+    }
     return {
       column: fields.map(field => ({
         ...field,
         search: enabled(field.search) ? 'true' : 'false',
+        type: field.type || (enabled(field.search) ? 'input' : field.type),
         visible: field.visible == null ? true : !disabled(field.visible),
       })),
       buttonVos: db.buttons
         .filter(b => isTemplate(b) && !disabled(b.visible))
-        .map(b => configuredButton(b, owner, fc))
+        .map(b => owner === 'config_list_manage' ? { ...b, buttonType: String(b.buttonType) } : configuredButton(b, owner, fc))
         .sort((a,b) => Number(a.buttonOrder || 0) - Number(b.buttonOrder || 0)),
       url: (template && template.apiUrl) || `/prototype-data/${encodeURIComponent(owner || 'page')}/list`,
     };
@@ -221,7 +235,9 @@ function handle(db, resource, action, p, menuCode) {
     if (['query', 'detail', 'queryForUpdate'].includes(actionName)) {
       return scoped.find(row => String(row.id) === String(p.id)) || {};
     }
-    const result = scoped.filter(matches);
+    const searchFields = db.mdmcolumnconfig.filter(f => f.parentCode === dataScope && enabled(f.search));
+    const result = scoped.filter(row => searchFields.every(({ field }) => p[field] == null || p[field] === ''
+      || String(row[field] == null ? '' : row[field]).includes(String(p[field]))));
     if (p.pageNum || p.pageSize || /(^|\/)(list|page|search)$/i.test(action)) {
       const pageNum = Number(p.pageNum || p.page || 1);
       const pageSize = Number(p.pageSize || p.size || 20);
@@ -277,13 +293,15 @@ export async function adapter(config) {
   const p = (config.method === 'get' ? config.params : typeof config.data === 'string' ? JSON.parse(config.data) : config.data) || {};
   let data;
   try {
-    const db = read();
+    const revision = workspace.revision;
+    const db = workspace.shared ? copy(read()) : read();
     const headers = config.headers || {};
     const readHeader = name => (typeof headers.get === 'function' ? headers.get(name) : headers[name]);
     const menuCode = readHeader('menuCode') || readHeader('functionCode') || readHeader('functioncode');
     const result = handle(db,resource,action,p,menuCode);
     if (result === true) {
-      localStorage.setItem(KEY,JSON.stringify(db));
+      if (workspace.shared) await saveWorkspace(db, revision);
+      else localStorage.setItem(KEY,JSON.stringify(db));
       if (resource === 'mdmfunction' || resource === 'mdmfunctionsub') window.dispatchEvent(new Event('crm-menu-update'));
     }
     data = { success:true, result:copy(result == null ? null : result) };

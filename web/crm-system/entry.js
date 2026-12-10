@@ -4,7 +4,7 @@ import axios from 'axios';
 import App from './src/App.vue';
 import router from './src/router';
 import foundStore from './found/store';
-import { adapter, initializeUser, navigationTree, storageKey } from './local-api';
+import { adapter, initializeUser, loadWorkspace, navigationTree, storageKey } from './local-api';
 
 // The original table inspects modal ancestors with HTMLCollection.forEach.
 if (!HTMLCollection.prototype.forEach) {
@@ -40,7 +40,6 @@ function onMenusChanged() {
   if (current) store.commit('menus/setselectMenu', current.functionCode);
   else if (router.currentRoute.path !== '/404') router.replace('/home');
 }
-refreshMenus();
 window.addEventListener('crm-menu-update', onMenusChanged);
 window.addEventListener('storage', (event) => {
   if (event.key === storageKey) onMenusChanged();
@@ -55,5 +54,15 @@ router.beforeEach((to, from, next) => {
   const first = store.state.menus.tabNameFromMenuArr.find(item => item.functionUrl.startsWith('/'));
   return next((first && (to.path === '/' || to.name === 'home')) ? first.functionUrl : '/404');
 });
-window.App = new Vue({ router, store, render: h => h(App) });
-window.App.$mount('#app');
+loadWorkspace().then(() => {
+  refreshMenus();
+  window.App = new Vue({ router, store, render: h => h(App) });
+  window.App.$mount('#app');
+}).catch((error) => {
+  const root = document.getElementById('app');
+  root.textContent = `共享配置加载失败：${error.message}。`;
+  const retry = document.createElement('button');
+  retry.textContent = '重新加载';
+  retry.onclick = () => window.location.reload();
+  root.appendChild(retry);
+});

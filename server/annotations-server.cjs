@@ -8,6 +8,7 @@ const crypto = require("node:crypto");
 const ROOT = path.resolve(__dirname, "..");
 const STATIC_ROOT = path.resolve(process.env.STATIC_ROOT || path.join(ROOT, "dist"));
 const DATA_FILE = path.resolve(process.env.ANNOTATION_DATA_FILE || path.join(__dirname, "data", "annotations.json"));
+const CRM_FILE = path.join(path.dirname(DATA_FILE), "crm.sqlite");
 const SOURCE_FILE = path.join(ROOT, "web", "src", "views", "figma_history", "figma-make-crm", "src", "app", "App.tsx");
 const HOST = process.env.HOST || "0.0.0.0";
 const PORT = Number(process.env.PORT || 4173);
@@ -223,6 +224,10 @@ const server = http.createServer(async (request, response) => {
     return;
   }
   if (url.pathname.startsWith("/api/")) {
+    if (url.pathname === '/api/crm-workspace') {
+      await require('./crm-workspace.cjs')(request, response, CRM_FILE);
+      return;
+    }
     const handled = await handleApi(request, response, url.pathname);
     if (!handled) sendJson(response, 404, { error: "接口不存在" });
     return;
