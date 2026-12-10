@@ -73,6 +73,10 @@ def verify(browser, base, key):
         cell("是否查询").locator(".el-switch").click()
         submit(page)
         expect(table).not_to_be_visible()
+        saved = page.evaluate("""async () => (await (await fetch('/api/crm-workspace')).json()).data
+          .mdmcolumnconfig.find(item => item.functionCode === 'test_list' && item.field === 'customerName')""")
+        assert saved["search"] in ("true", True, 1, "1")
+        assert "editableInCreate" not in saved and saved.get("type") in (None, "input"), saved
         action("按钮配置")
         page.get_by_text("添加按钮", exact=True).click()
         choose(modal, "按钮名称", "新增")

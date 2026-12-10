@@ -27,7 +27,7 @@ export async function saveWorkspace(data, revision) {
   const result = await response.json();
   workspace.data = data;
   workspace.revision = result.revision;
-  sessionStorage.setItem(credential, key);
+  try { sessionStorage.setItem(credential, key); } catch (_) { /* The user can re-enter it next time. */ }
 }
 
 export async function initializeWorkspace(seed, localKey) {
@@ -52,7 +52,7 @@ export async function initializeWorkspace(seed, localKey) {
     });
   } catch (_) { return; }
   try {
-    const data = result.revision === 0 ? old : mergeLegacy(seed(), workspace.data, old);
+    const data = mergeLegacy(seed(), workspace.data || seed(), old);
     await saveWorkspace(data, result.revision);
     localStorage.setItem(marker, legacy);
   } catch (error) {

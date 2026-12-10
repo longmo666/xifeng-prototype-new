@@ -83,17 +83,16 @@ export default {
         if (!item.visible) {
           item.visible = false;
         }
-        if (!item.editableInCreate) {
-          item.editableInCreate = 'false';
-        }
-        if (!item.editableInEdit) {
-          item.editableInEdit = 'false';
-        }
-        if (!item.visibleInEdit) {
-          item.visibleInEdit = 'false';
-        }
-        if (!item.visibleInLook) {
-          item.visibleInLook = 'false';
+        if (String(this.formConfig.functionType) === '2') {
+          if (!item.editableInCreate) item.editableInCreate = 'false';
+          if (!item.editableInEdit) item.editableInEdit = 'false';
+          if (!item.visibleInEdit) item.visibleInEdit = 'false';
+          if (!item.visibleInLook) item.visibleInLook = 'false';
+        } else {
+          delete item.editableInCreate;
+          delete item.editableInEdit;
+          delete item.visibleInEdit;
+          delete item.visibleInLook;
         }
         return item;
       });
