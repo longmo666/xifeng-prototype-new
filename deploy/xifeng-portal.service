@@ -1,0 +1,22 @@
+[Unit]
+Description=Xifeng prototype annotation API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/xifeng-prototype-new/current
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4173
+Environment=STATIC_ROOT=/opt/xifeng-prototype-new/current/dist
+Environment=ANNOTATION_DATA_FILE=/var/lib/xifeng-portal/annotations.json
+ExecStart=/usr/local/bin/node /opt/xifeng-prototype-new/current/server/annotations-server.cjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

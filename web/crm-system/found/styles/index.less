@@ -1,0 +1,229 @@
+// 引入全局样式变量
+@import './variables';
+// 各组件覆盖
+@import './components/layout';
+.el-main{
+  background-color: #f3f3f3!important;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.home{
+  height: calc(100vh - 85px);
+}
+
+::-webkit-scrollbar-track {
+  width: 6px;
+  background: rgba(#101F1C, 0.1);
+  -webkit-border-radius: 2em;
+  -moz-border-radius: 2em;
+  border-radius: 2em;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(#101F1C, 0.5);
+  background-clip: padding-box;
+  min-height: 28px;
+  -webkit-border-radius: 2em;
+  -moz-border-radius: 2em;
+  border-radius: 2em;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(#101F1C, 1);
+}
+
+
+body {
+  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, SimSun, sans-serif;
+  font-weight: 400;
+}
+
+
+.vxe-table--body thead {
+  vertical-align: middle !important;
+}
+
+.vxe-table--body tbody {
+  vertical-align: middle !important;
+}
+
+.vxe-select--panel {
+  z-index: 3000 !important
+}
+
+.main.left.d-flex .page-search .vxe-form,
+.main.right.d-flex .page-search .vxe-form {
+  display: flex !important;
+}
+.form-create{
+  .el-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+.el-form-item--small {
+  .el-form-item__content {
+    // height: 33px;
+    min-height: 33px !important;
+    line-height: 33px !important;
+  }
+  .el-form-item__label{
+    line-height: 33px !important;
+  }
+}
+.el-form-item {
+  min-height: 33px !important;
+  // line-height: 33px !important;
+  .el-form-item__content {
+    // height: 33px;
+    min-height: 33px !important;
+    line-height: 33px !important;
+
+    .el-input, .el-select {
+      // height: 33px !important;
+    }
+    .el-radio-group{
+      height: 32px !important;
+      display: flex;
+      align-items: center;
+    }
+    .el-input-number{
+      height: 32px !important;
+    }
+    .el-select__tags{
+      top: 4px;
+      transform: translateY(0);
+    }
+  }
+}
+
+.el-form-item__content {
+  .el-input, .el-select {
+    display: block;
+  }
+}
+
+
+.inline-block {
+  display: inline-block !important;
+}
+
+.modal-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  border-top: 1px solid #e9e9e9;
+  padding: 10px 16px;
+  background: #fff;
+  text-align: right;
+  z-index: 1;
+}
+
+// 表格上传按钮
+.upload-table {
+  display: inline-block;
+  margin-left: 12px;
+  margin-right: 12px;
+}
+
+//表格省略提示
+.placement--top{
+  z-index: 9999 !important;
+}
+.el-image-viewer__btn.el-image-viewer__close > i{
+  font-size: 40px !important;
+  color: #fff;
+}
+//下拉树样式
+.form-select-tree{
+  height: 200px !important;
+  overflow-y: scroll;
+  scrollbar-width: none; /* firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+.form-select-tree::-webkit-scrollbar {
+  display: none;
+}
+.inline-table{
+  display: inline-table!important;
+}
+.el-link + .el-link{
+  margin-left:10px;
+}
+.dialog-footer {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 99;
+  background-color: white;
+  border-top: 1px solid rgb(228, 228, 228);
+}
+// 菜单图标
+.el-menu-item,
+.el-submenu__title{
+  .iconfont{
+    font-size: 18px !important;
+    margin-right: 5px;
+    padding: 0 3px;
+  }
+}
+.approve-dialog{
+  width: 800px;
+}
+
+.el-upload__tip{
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vxe-table,.el-table,table{
+  z-index:0
+}
+.ph10{
+  padding-left:10px!important;
+  padding-right:10px!important;
+}
+
+
+.warning-row{
+  background: rgba(255,0,0,0.3);
+}
+
+.ant-select-open .ant-select-selection {
+  border-color: #409EFF !important;
+  box-shadow: none;
+}
+.ant-select-tree li .ant-select-tree-node-content-wrapper.ant-select-tree-node-selected{
+  background-color: #F5F7FA;
+}
+
+.ant-select-tree li .ant-select-tree-node-content-wrapper:hover{
+  background-color: #F5F7FA;
+}
+.ant-select-focused .ant-select-selection, .ant-select-selection:focus, .ant-select-selection:active {
+  box-shadow: none;
+}
+.ant-select-disabled .ant-select-selection{
+  background-color: #F5F7FA;
+    border-color: #E4E7ED;
+    color: #C0C4CC;
+}
+.ant-select-disabled .ant-select-selection:hover{
+  background-color: #F5F7FA;
+    border-color: #E4E7ED;
+    color: #C0C4CC;
+}
+
+.el-menu-item.is-active {
+  background-color: #5895ff !important;
+}
+.display-none{
+  display: none;
+}

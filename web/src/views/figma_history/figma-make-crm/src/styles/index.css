@@ -1,0 +1,45 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+.miniapp-preview {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.miniapp-preview > main {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(8px, 2vh, 16px);
+}
+
+.miniapp-preview-sfa > main > div.relative,
+.miniapp-preview-dealer > main > div > div:first-child,
+.miniapp-preview-terminal > main > div > div:first-child {
+  width: 375px;
+  height: 780px;
+  aspect-ratio: 375 / 780;
+  zoom: min(1, calc((100vh - 32px) / 780px), calc((100vw - 32px) / 375px));
+}
+
+@media (max-width: 480px) {
+  .miniapp-preview > main {
+    align-items: flex-start;
+    padding: 8px;
+  }
+
+  .miniapp-preview > main > div {
+    max-width: 100%;
+  }
+
+  .miniapp-preview-sfa > main > div.relative,
+  .miniapp-preview-dealer > main > div > div:first-child,
+  .miniapp-preview-terminal > main > div > div:first-child {
+    width: 375px;
+    max-width: none;
+    height: 780px;
+    zoom: min(1, calc((100vh - 16px) / 780px), calc((100vw - 16px) / 375px));
+  }
+}

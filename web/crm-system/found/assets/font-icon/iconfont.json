@@ -1,0 +1,968 @@
+{
+  "id": "2306833",
+  "name": "crm",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "19252163",
+      "name": "MDM职位管理",
+      "font_class": "MDMzhiweiguanli",
+      "unicode": "e69d",
+      "unicode_decimal": 59037
+    },
+    {
+      "icon_id": "19252164",
+      "name": "产品管理",
+      "font_class": "chanpinguanli",
+      "unicode": "e69e",
+      "unicode_decimal": 59038
+    },
+    {
+      "icon_id": "19252165",
+      "name": "订单明细报表",
+      "font_class": "dingdanmingxibaobiao",
+      "unicode": "e69f",
+      "unicode_decimal": 59039
+    },
+    {
+      "icon_id": "19252166",
+      "name": "积分明细博阿标",
+      "font_class": "jifenmingxiboabiao",
+      "unicode": "e6a0",
+      "unicode_decimal": 59040
+    },
+    {
+      "icon_id": "19252167",
+      "name": "订单管理",
+      "font_class": "dingdanguanli",
+      "unicode": "e6a1",
+      "unicode_decimal": 59041
+    },
+    {
+      "icon_id": "19252168",
+      "name": "积分明细报表",
+      "font_class": "jifenmingxibaobiao",
+      "unicode": "e6a2",
+      "unicode_decimal": 59042
+    },
+    {
+      "icon_id": "19252169",
+      "name": "活动任务管理",
+      "font_class": "huodongrenwuguanli",
+      "unicode": "e6a3",
+      "unicode_decimal": 59043
+    },
+    {
+      "icon_id": "19252170",
+      "name": "积分规则",
+      "font_class": "jifenguize",
+      "unicode": "e6a4",
+      "unicode_decimal": 59044
+    },
+    {
+      "icon_id": "19252171",
+      "name": "流程示例",
+      "font_class": "liuchengshili",
+      "unicode": "e6a5",
+      "unicode_decimal": 59045
+    },
+    {
+      "icon_id": "19252172",
+      "name": "协访明细报表",
+      "font_class": "xiefangmingxibaobiao",
+      "unicode": "e6a6",
+      "unicode_decimal": 59046
+    },
+    {
+      "icon_id": "19252173",
+      "name": "积分排名报表",
+      "font_class": "jifenpaimingbaobiao",
+      "unicode": "e6a7",
+      "unicode_decimal": 59047
+    },
+    {
+      "icon_id": "19252174",
+      "name": "任务管理",
+      "font_class": "renwuguanli",
+      "unicode": "e6a8",
+      "unicode_decimal": 59048
+    },
+    {
+      "icon_id": "19252175",
+      "name": "协访管理",
+      "font_class": "xiefangguanli",
+      "unicode": "e6a9",
+      "unicode_decimal": 59049
+    },
+    {
+      "icon_id": "19252176",
+      "name": "权限管理",
+      "font_class": "quanxianguanli",
+      "unicode": "e6aa",
+      "unicode_decimal": 59050
+    },
+    {
+      "icon_id": "19252177",
+      "name": "协访计划定制",
+      "font_class": "xiefangjihuadingzhi",
+      "unicode": "e6ab",
+      "unicode_decimal": 59051
+    },
+    {
+      "icon_id": "19252178",
+      "name": "积分管理",
+      "font_class": "jifenguanli",
+      "unicode": "e6ac",
+      "unicode_decimal": 59052
+    },
+    {
+      "icon_id": "19252179",
+      "name": "客户管理",
+      "font_class": "kehuguanli",
+      "unicode": "e6ad",
+      "unicode_decimal": 59053
+    },
+    {
+      "icon_id": "19252180",
+      "name": "终端进货量分析",
+      "font_class": "zhongduanjinhuoliangfenxi",
+      "unicode": "e6ae",
+      "unicode_decimal": 59054
+    },
+    {
+      "icon_id": "19191121",
+      "name": "04 SFA_工作总结查询",
+      "font_class": "04SFA_gongzuozongjiechaxun",
+      "unicode": "e674",
+      "unicode_decimal": 58996
+    },
+    {
+      "icon_id": "19189717",
+      "name": "03 DMS_客户可购清单",
+      "font_class": "03DMS_kehukegouqingdan",
+      "unicode": "e666",
+      "unicode_decimal": 58982
+    },
+    {
+      "icon_id": "19189718",
+      "name": "03 DMS_日志",
+      "font_class": "03DMS_rizhi",
+      "unicode": "e667",
+      "unicode_decimal": 58983
+    },
+    {
+      "icon_id": "19189719",
+      "name": "03 DMS_商品折扣",
+      "font_class": "03DMS_shangpinzhekou",
+      "unicode": "e668",
+      "unicode_decimal": 58984
+    },
+    {
+      "icon_id": "19189720",
+      "name": "03 DMS_日志查看",
+      "font_class": "03DMS_rizhichakan",
+      "unicode": "e669",
+      "unicode_decimal": 58985
+    },
+    {
+      "icon_id": "19189721",
+      "name": "03 DMS_销售目标",
+      "font_class": "03DMS_xiaoshoumubiao",
+      "unicode": "e66a",
+      "unicode_decimal": 58986
+    },
+    {
+      "icon_id": "19189722",
+      "name": "03 DMS_折扣费用池",
+      "font_class": "03DMS_zhekoufeiyongchi",
+      "unicode": "e66b",
+      "unicode_decimal": 58987
+    },
+    {
+      "icon_id": "19189723",
+      "name": "03 DMS_折扣费用池调整审核",
+      "font_class": "03DMS_zhekoufeiyongchitiaozhengshenhe",
+      "unicode": "e66c",
+      "unicode_decimal": 58988
+    },
+    {
+      "icon_id": "19189724",
+      "name": "03 DMS_终端可购清单",
+      "font_class": "03DMS_zhongduankegouqingdan",
+      "unicode": "e66d",
+      "unicode_decimal": 58989
+    },
+    {
+      "icon_id": "19189736",
+      "name": "04 SFA_拜访步骤",
+      "font_class": "04SFA_baifangbuzhou",
+      "unicode": "e66e",
+      "unicode_decimal": 58990
+    },
+    {
+      "icon_id": "19189737",
+      "name": "04 SFA_拜访管理",
+      "font_class": "04SFA_baifangguanli",
+      "unicode": "e66f",
+      "unicode_decimal": 58991
+    },
+    {
+      "icon_id": "19189738",
+      "name": "04 SFA_拜访计划明细",
+      "font_class": "04SFA_baifangjihuamingxi",
+      "unicode": "e670",
+      "unicode_decimal": 58992
+    },
+    {
+      "icon_id": "19189739",
+      "name": "04 SFA_产品标准渠道售价",
+      "font_class": "04SFA_chanpinbiaozhunqudaoshoujia",
+      "unicode": "e671",
+      "unicode_decimal": 58993
+    },
+    {
+      "icon_id": "19189740",
+      "name": "04 SFA_拜访计划制定",
+      "font_class": "04SFA_baifangjihuazhiding",
+      "unicode": "e672",
+      "unicode_decimal": 58994
+    },
+    {
+      "icon_id": "19189741",
+      "name": "04 SFA_工作日调整汇总报表",
+      "font_class": "04SFA_gongzuoritiaozhenghuizongbaobiao",
+      "unicode": "e673",
+      "unicode_decimal": 58995
+    },
+    {
+      "icon_id": "19189743",
+      "name": "04 SFA_稽查管理",
+      "font_class": "04SFA_jichaguanli",
+      "unicode": "e675",
+      "unicode_decimal": 58997
+    },
+    {
+      "icon_id": "19189744",
+      "name": "04 SFA_计算薪资日期",
+      "font_class": "04SFA_jisuanxinziriqi",
+      "unicode": "e676",
+      "unicode_decimal": 58998
+    },
+    {
+      "icon_id": "19189745",
+      "name": "04 SFA_稽查人员区域配置表",
+      "font_class": "04SFA_jicharenyuanquyupeizhibiao",
+      "unicode": "e677",
+      "unicode_decimal": 58999
+    },
+    {
+      "icon_id": "19189746",
+      "name": "04 SFA_经销商月度拜访报表",
+      "font_class": "04SFA_jingxiaoshangyuedubaifangbaobiao",
+      "unicode": "e678",
+      "unicode_decimal": 59000
+    },
+    {
+      "icon_id": "19189747",
+      "name": "04 SFA_经销商月度拜访明细表",
+      "font_class": "04SFA_jingxiaoshangyuedubaifangmingxibiao",
+      "unicode": "e679",
+      "unicode_decimal": 59001
+    },
+    {
+      "icon_id": "19189748",
+      "name": "04 SFA_竞品商品",
+      "font_class": "04SFA_jingpinshangpin",
+      "unicode": "e67a",
+      "unicode_decimal": 59002
+    },
+    {
+      "icon_id": "19189749",
+      "name": "04 SFA_考勤管理",
+      "font_class": "04SFA_kaoqinguanli",
+      "unicode": "e67b",
+      "unicode_decimal": 59003
+    },
+    {
+      "icon_id": "19189750",
+      "name": "04 SFA_竞品商品管理",
+      "font_class": "04SFA_jingpinshangpinguanli",
+      "unicode": "e67c",
+      "unicode_decimal": 59004
+    },
+    {
+      "icon_id": "19189751",
+      "name": "04 SFA_考勤规则",
+      "font_class": "04SFA_kaoqinguize",
+      "unicode": "e67d",
+      "unicode_decimal": 59005
+    },
+    {
+      "icon_id": "19189752",
+      "name": "04 SFA_考勤明细报表",
+      "font_class": "04SFA_kaoqinmingxibaobiao",
+      "unicode": "e67e",
+      "unicode_decimal": 59006
+    },
+    {
+      "icon_id": "19189753",
+      "name": "04 SFA_临时任务",
+      "font_class": "04SFA_linshirenwu",
+      "unicode": "e67f",
+      "unicode_decimal": 59007
+    },
+    {
+      "icon_id": "19189754",
+      "name": "04 SFA_工作日调整明细报表",
+      "font_class": "04SFA_gongzuoritiaozhengmingxibaobiao",
+      "unicode": "e680",
+      "unicode_decimal": 59008
+    },
+    {
+      "icon_id": "19189755",
+      "name": "04 SFA_任务管理",
+      "font_class": "04SFA_renwuguanli",
+      "unicode": "e681",
+      "unicode_decimal": 59009
+    },
+    {
+      "icon_id": "19189756",
+      "name": "04 SFA_请假申请明细报表",
+      "font_class": "04SFA_qingjiashenqingmingxibaobiao",
+      "unicode": "e682",
+      "unicode_decimal": 59010
+    },
+    {
+      "icon_id": "19189757",
+      "name": "04 SFA_商品信息查询",
+      "font_class": "04SFA_shangpinxinxichaxun",
+      "unicode": "e683",
+      "unicode_decimal": 59011
+    },
+    {
+      "icon_id": "19189758",
+      "name": "04 SFA_线路组管理",
+      "font_class": "04SFA_xianluzuguanli",
+      "unicode": "e684",
+      "unicode_decimal": 59012
+    },
+    {
+      "icon_id": "19189759",
+      "name": "04 SFA_异常报备申请表",
+      "font_class": "04SFA_yichangbaobeishenqingbiao",
+      "unicode": "e685",
+      "unicode_decimal": 59013
+    },
+    {
+      "icon_id": "19189760",
+      "name": "04 SFA_异常提报报表",
+      "font_class": "04SFA_yichangtibaobaobiao",
+      "unicode": "e686",
+      "unicode_decimal": 59014
+    },
+    {
+      "icon_id": "19189761",
+      "name": "04 SFA_月度考勤报表",
+      "font_class": "04SFA_yuedukaoqinbaobiao",
+      "unicode": "e687",
+      "unicode_decimal": 59015
+    },
+    {
+      "icon_id": "19189762",
+      "name": "04 SFA_终端管理",
+      "font_class": "04SFA_zhongduanguanli",
+      "unicode": "e688",
+      "unicode_decimal": 59016
+    },
+    {
+      "icon_id": "19189763",
+      "name": "04 SFA_终端管理列表",
+      "font_class": "04SFA_zhongduanguanliliebiao",
+      "unicode": "e689",
+      "unicode_decimal": 59017
+    },
+    {
+      "icon_id": "19189787",
+      "name": "05 系统设置_错误日志",
+      "font_class": "05xitongshezhi_cuowurizhi",
+      "unicode": "e68a",
+      "unicode_decimal": 59018
+    },
+    {
+      "icon_id": "19189788",
+      "name": "05 系统设置_按钮权限",
+      "font_class": "05xitongshezhi_anniuquanxian",
+      "unicode": "e68b",
+      "unicode_decimal": 59019
+    },
+    {
+      "icon_id": "19189789",
+      "name": "05 系统设置_抄送列表",
+      "font_class": "05xitongshezhi_chaosongliebiao",
+      "unicode": "e68c",
+      "unicode_decimal": 59020
+    },
+    {
+      "icon_id": "19189790",
+      "name": "05 系统设置_待办事项",
+      "font_class": "05xitongshezhi_daibanshixiang",
+      "unicode": "e68d",
+      "unicode_decimal": 59021
+    },
+    {
+      "icon_id": "19189791",
+      "name": "05 系统设置_按钮管理",
+      "font_class": "05xitongshezhi_anniuguanli",
+      "unicode": "e68e",
+      "unicode_decimal": 59022
+    },
+    {
+      "icon_id": "19189792",
+      "name": "05 系统设置_登录页配置",
+      "font_class": "05xitongshezhi_dengluyepeizhi",
+      "unicode": "e68f",
+      "unicode_decimal": 59023
+    },
+    {
+      "icon_id": "19189793",
+      "name": "05 系统设置_菜单管理",
+      "font_class": "05xitongshezhi_caidanguanli",
+      "unicode": "e690",
+      "unicode_decimal": 59024
+    },
+    {
+      "icon_id": "19189794",
+      "name": "05 系统设置_规则编码",
+      "font_class": "05xitongshezhi_guizebianma",
+      "unicode": "e691",
+      "unicode_decimal": 59025
+    },
+    {
+      "icon_id": "19189795",
+      "name": "05 系统设置_列表管理",
+      "font_class": "05xitongshezhi_liebiaoguanli",
+      "unicode": "e692",
+      "unicode_decimal": 59026
+    },
+    {
+      "icon_id": "19189796",
+      "name": "05 系统设置_流程绘制",
+      "font_class": "05xitongshezhi_liuchenghuizhi",
+      "unicode": "e693",
+      "unicode_decimal": 59027
+    },
+    {
+      "icon_id": "19189797",
+      "name": "05 系统设置_流程监听",
+      "font_class": "05xitongshezhi_liuchengjianting",
+      "unicode": "e694",
+      "unicode_decimal": 59028
+    },
+    {
+      "icon_id": "19189798",
+      "name": "05 系统设置_全局参数配置",
+      "font_class": "05xitongshezhi_quanjucanshupeizhi",
+      "unicode": "e695",
+      "unicode_decimal": 59029
+    },
+    {
+      "icon_id": "19189799",
+      "name": "05 系统设置_任务管理",
+      "font_class": "05xitongshezhi_renwuguanli",
+      "unicode": "e696",
+      "unicode_decimal": 59030
+    },
+    {
+      "icon_id": "19189800",
+      "name": "05 系统设置_数据字典",
+      "font_class": "05xitongshezhi_shujuzidian",
+      "unicode": "e697",
+      "unicode_decimal": 59031
+    },
+    {
+      "icon_id": "19189801",
+      "name": "05 系统设置_调度日志",
+      "font_class": "05xitongshezhi_tiaodurizhi",
+      "unicode": "e698",
+      "unicode_decimal": 59032
+    },
+    {
+      "icon_id": "19189802",
+      "name": "05 系统设置_图标管理",
+      "font_class": "05xitongshezhi_tubiaoguanli",
+      "unicode": "e699",
+      "unicode_decimal": 59033
+    },
+    {
+      "icon_id": "19189803",
+      "name": "05 系统设置_文件中心",
+      "font_class": "05xitongshezhi_wenjianzhongxin",
+      "unicode": "e69a",
+      "unicode_decimal": 59034
+    },
+    {
+      "icon_id": "19189804",
+      "name": "05 系统设置_已办事项",
+      "font_class": "05xitongshezhi_yibanshixiang",
+      "unicode": "e69b",
+      "unicode_decimal": 59035
+    },
+    {
+      "icon_id": "19189805",
+      "name": "05 系统设置_已发事项",
+      "font_class": "05xitongshezhi_yifashixiang",
+      "unicode": "e69c",
+      "unicode_decimal": 59036
+    },
+    {
+      "icon_id": "19189635",
+      "name": "00 CRM_流程中心",
+      "font_class": "00CRM_liuchengzhongxin",
+      "unicode": "e626",
+      "unicode_decimal": 58918
+    },
+    {
+      "icon_id": "19189636",
+      "name": "00 CRM_监控中心",
+      "font_class": "00CRM_jiankongzhongxin",
+      "unicode": "e627",
+      "unicode_decimal": 58919
+    },
+    {
+      "icon_id": "19189637",
+      "name": "00 CRM_主数据中心",
+      "font_class": "00CRM_zhushujuzhongxin",
+      "unicode": "e628",
+      "unicode_decimal": 58920
+    },
+    {
+      "icon_id": "19189638",
+      "name": "00 CRM_文件资源管理",
+      "font_class": "00CRM_wenjianziyuanguanli",
+      "unicode": "e629",
+      "unicode_decimal": 58921
+    },
+    {
+      "icon_id": "19189639",
+      "name": "00 CRM_系统设置",
+      "font_class": "00CRM_xitongshezhi",
+      "unicode": "e62a",
+      "unicode_decimal": 58922
+    },
+    {
+      "icon_id": "19189640",
+      "name": "00 CRM_定时任务",
+      "font_class": "00CRM_dingshirenwu",
+      "unicode": "e62b",
+      "unicode_decimal": 58923
+    },
+    {
+      "icon_id": "19189641",
+      "name": "00 CRM_DMS",
+      "font_class": "00CRM_DMS",
+      "unicode": "e62c",
+      "unicode_decimal": 58924
+    },
+    {
+      "icon_id": "19189642",
+      "name": "00 CRM_SFA",
+      "font_class": "00CRM_SFA",
+      "unicode": "e62d",
+      "unicode_decimal": 58925
+    },
+    {
+      "icon_id": "19189643",
+      "name": "00 CRM_TPM",
+      "font_class": "00CRM_TPM",
+      "unicode": "e62e",
+      "unicode_decimal": 58926
+    },
+    {
+      "icon_id": "19189647",
+      "name": "01 主数据_产品层级",
+      "font_class": "01zhushuju_chanpincengji",
+      "unicode": "e62f",
+      "unicode_decimal": 58927
+    },
+    {
+      "icon_id": "19189648",
+      "name": "01 主数据_行政区域",
+      "font_class": "01zhushuju_hangzhengquyu",
+      "unicode": "e630",
+      "unicode_decimal": 58928
+    },
+    {
+      "icon_id": "19189649",
+      "name": "01 主数据_公告管理",
+      "font_class": "01zhushuju_gonggaoguanli",
+      "unicode": "e631",
+      "unicode_decimal": 58929
+    },
+    {
+      "icon_id": "19189650",
+      "name": "01 主数据_角色管理",
+      "font_class": "01zhushuju_jiaoseguanli",
+      "unicode": "e632",
+      "unicode_decimal": 58930
+    },
+    {
+      "icon_id": "19189651",
+      "name": "01 主数据_价格管理",
+      "font_class": "01zhushuju_jiageguanli",
+      "unicode": "e633",
+      "unicode_decimal": 58931
+    },
+    {
+      "icon_id": "19189652",
+      "name": "01 主数据_客户物料",
+      "font_class": "01zhushuju_kehuwuliao",
+      "unicode": "e634",
+      "unicode_decimal": 58932
+    },
+    {
+      "icon_id": "19189653",
+      "name": "01 主数据_价格维护",
+      "font_class": "01zhushuju_jiageweihu",
+      "unicode": "e635",
+      "unicode_decimal": 58933
+    },
+    {
+      "icon_id": "19189654",
+      "name": "01 主数据_客户组织",
+      "font_class": "01zhushuju_kehuzuzhi",
+      "unicode": "e636",
+      "unicode_decimal": 58934
+    },
+    {
+      "icon_id": "19189655",
+      "name": "01 主数据_商品管理",
+      "font_class": "01zhushuju_shangpinguanli",
+      "unicode": "e637",
+      "unicode_decimal": 58935
+    },
+    {
+      "icon_id": "19189656",
+      "name": "01 主数据_数据权限",
+      "font_class": "01zhushuju_shujuquanxian",
+      "unicode": "e638",
+      "unicode_decimal": 58936
+    },
+    {
+      "icon_id": "19189657",
+      "name": "01 主数据_客户信息",
+      "font_class": "01zhushuju_kehuxinxi",
+      "unicode": "e639",
+      "unicode_decimal": 58937
+    },
+    {
+      "icon_id": "19189658",
+      "name": "01 主数据_流程角色",
+      "font_class": "01zhushuju_liuchengjiaose",
+      "unicode": "e63a",
+      "unicode_decimal": 58938
+    },
+    {
+      "icon_id": "19189659",
+      "name": "01 主数据_条件类型",
+      "font_class": "01zhushuju_tiaojianleixing",
+      "unicode": "e63b",
+      "unicode_decimal": 58939
+    },
+    {
+      "icon_id": "19189660",
+      "name": "01 主数据_条件字段分类",
+      "font_class": "01zhushuju_tiaojianziduanfenlei",
+      "unicode": "e63c",
+      "unicode_decimal": 58940
+    },
+    {
+      "icon_id": "19189661",
+      "name": "01 主数据_用户管理",
+      "font_class": "01zhushuju_yonghuguanli",
+      "unicode": "e63d",
+      "unicode_decimal": 58941
+    },
+    {
+      "icon_id": "19189662",
+      "name": "01 主数据_物料管理",
+      "font_class": "01zhushuju_wuliaoguanli",
+      "unicode": "e63e",
+      "unicode_decimal": 58942
+    },
+    {
+      "icon_id": "19189663",
+      "name": "01 主数据_职位级别",
+      "font_class": "01zhushuju_zhiweijibie",
+      "unicode": "e63f",
+      "unicode_decimal": 58943
+    },
+    {
+      "icon_id": "19189664",
+      "name": "01 主数据_企业用户管理",
+      "font_class": "01zhushuju_qiyeyonghuguanli",
+      "unicode": "e640",
+      "unicode_decimal": 58944
+    },
+    {
+      "icon_id": "19189665",
+      "name": "01 主数据_职位信息",
+      "font_class": "01zhushuju_zhiweixinxi",
+      "unicode": "e641",
+      "unicode_decimal": 58945
+    },
+    {
+      "icon_id": "19189666",
+      "name": "01 主数据_组织管理",
+      "font_class": "01zhushuju_zuzhiguanli",
+      "unicode": "e642",
+      "unicode_decimal": 58946
+    },
+    {
+      "icon_id": "19189667",
+      "name": "01 主数据_终端信息",
+      "font_class": "01zhushuju_zhongduanxinxi",
+      "unicode": "e643",
+      "unicode_decimal": 58947
+    },
+    {
+      "icon_id": "19189673",
+      "name": "01 主数据_客户用户管理",
+      "font_class": "01zhushuju_kehuyonghuguanli",
+      "unicode": "e644",
+      "unicode_decimal": 58948
+    },
+    {
+      "icon_id": "19189678",
+      "name": "02 TPM_部门费用",
+      "font_class": "02TPM_bumenfeiyong",
+      "unicode": "e645",
+      "unicode_decimal": 58949
+    },
+    {
+      "icon_id": "19189679",
+      "name": "02 TPM_部门领用",
+      "font_class": "02TPM_bumenlingyong",
+      "unicode": "e646",
+      "unicode_decimal": 58950
+    },
+    {
+      "icon_id": "19189680",
+      "name": "02 TPM_采集&核销示例",
+      "font_class": "02TPM_caijihexiaoshili",
+      "unicode": "e647",
+      "unicode_decimal": 58951
+    },
+    {
+      "icon_id": "19189681",
+      "name": "02 TPM_财年设置",
+      "font_class": "02TPM_cainianshezhi",
+      "unicode": "e648",
+      "unicode_decimal": 58952
+    },
+    {
+      "icon_id": "19189682",
+      "name": "02 TPM_定额活动",
+      "font_class": "02TPM_dingehuodong",
+      "unicode": "e649",
+      "unicode_decimal": 58953
+    },
+    {
+      "icon_id": "19189683",
+      "name": "02 TPM_费用上账",
+      "font_class": "02TPM_feiyongshangzhang",
+      "unicode": "e64a",
+      "unicode_decimal": 58954
+    },
+    {
+      "icon_id": "19189684",
+      "name": "02 TPM_费用预算",
+      "font_class": "02TPM_feiyongyusuan",
+      "unicode": "e64b",
+      "unicode_decimal": 58955
+    },
+    {
+      "icon_id": "19189685",
+      "name": "02 TPM_核销申请",
+      "font_class": "02TPM_hexiaoshenqing",
+      "unicode": "e64c",
+      "unicode_decimal": 58956
+    },
+    {
+      "icon_id": "19189686",
+      "name": "02 TPM_活动采集字段",
+      "font_class": "02TPM_huodongcaijiziduan",
+      "unicode": "e64d",
+      "unicode_decimal": 58957
+    },
+    {
+      "icon_id": "19189687",
+      "name": "02 TPM_活动大类",
+      "font_class": "02TPM_huodongdalei",
+      "unicode": "e64e",
+      "unicode_decimal": 58958
+    },
+    {
+      "icon_id": "19189688",
+      "name": "02 TPM_活动细类",
+      "font_class": "02TPM_huodongxilei",
+      "unicode": "e64f",
+      "unicode_decimal": 58959
+    },
+    {
+      "icon_id": "19189689",
+      "name": "02 TPM_活动预付-活动",
+      "font_class": "02TPM_huodongyufu-huodong",
+      "unicode": "e650",
+      "unicode_decimal": 58960
+    },
+    {
+      "icon_id": "19189690",
+      "name": "02 TPM_活动中心",
+      "font_class": "02TPM_huodongzhongxin",
+      "unicode": "e651",
+      "unicode_decimal": 58961
+    },
+    {
+      "icon_id": "19189691",
+      "name": "02 TPM_活动预付-客户",
+      "font_class": "02TPM_huodongyufu-kehu",
+      "unicode": "e652",
+      "unicode_decimal": 58962
+    },
+    {
+      "icon_id": "19189692",
+      "name": "02 TPM_实物费用",
+      "font_class": "02TPM_shiwufeiyong",
+      "unicode": "e653",
+      "unicode_decimal": 58963
+    },
+    {
+      "icon_id": "19189693",
+      "name": "02 TPM_项目活动",
+      "font_class": "02TPM_xiangmuhuodong",
+      "unicode": "e654",
+      "unicode_decimal": 58964
+    },
+    {
+      "icon_id": "19189694",
+      "name": "02 TPM_预算科目",
+      "font_class": "02TPM_yusuankemu",
+      "unicode": "e655",
+      "unicode_decimal": 58965
+    },
+    {
+      "icon_id": "19189695",
+      "name": "02 TPM_预算中心",
+      "font_class": "02TPM_yusuanzhongxin",
+      "unicode": "e656",
+      "unicode_decimal": 58966
+    },
+    {
+      "icon_id": "19189696",
+      "name": "02 TPM_支付中心",
+      "font_class": "02TPM_zhifuzhongxin",
+      "unicode": "e657",
+      "unicode_decimal": 58967
+    },
+    {
+      "icon_id": "19189703",
+      "name": "03 DMS_促销管理",
+      "font_class": "03DMS_cuxiaoguanli",
+      "unicode": "e658",
+      "unicode_decimal": 58968
+    },
+    {
+      "icon_id": "19189704",
+      "name": "03 DMS_促销引擎",
+      "font_class": "03DMS_cuxiaoyinqing",
+      "unicode": "e659",
+      "unicode_decimal": 58969
+    },
+    {
+      "icon_id": "19189705",
+      "name": "03 DMS_促销政策",
+      "font_class": "03DMS_cuxiaozhengce",
+      "unicode": "e65a",
+      "unicode_decimal": 58970
+    },
+    {
+      "icon_id": "19189706",
+      "name": "03 DMS_对账管理",
+      "font_class": "03DMS_duizhangguanli",
+      "unicode": "e65b",
+      "unicode_decimal": 58971
+    },
+    {
+      "icon_id": "19189707",
+      "name": "03 DMS_公告管理",
+      "font_class": "03DMS_gonggaoguanli",
+      "unicode": "e65c",
+      "unicode_decimal": 58972
+    },
+    {
+      "icon_id": "19189708",
+      "name": "03 DMS_可购管理",
+      "font_class": "03DMS_kegouguanli",
+      "unicode": "e65d",
+      "unicode_decimal": 58973
+    },
+    {
+      "icon_id": "19189709",
+      "name": "03 DMS_合同管理-09",
+      "font_class": "03DMS_hetongguanli-09",
+      "unicode": "e65e",
+      "unicode_decimal": 58974
+    },
+    {
+      "icon_id": "19189710",
+      "name": "03 DMS_货补费用池调整审核",
+      "font_class": "03DMS_huobufeiyongchitiaozhengshenhe",
+      "unicode": "e65f",
+      "unicode_decimal": 58975
+    },
+    {
+      "icon_id": "19189711",
+      "name": "03 DMS_合同管理-01",
+      "font_class": "03DMS_hetongguanli-01",
+      "unicode": "e660",
+      "unicode_decimal": 58976
+    },
+    {
+      "icon_id": "19189712",
+      "name": "03 DMS_客户互动",
+      "font_class": "03DMS_kehuhudong",
+      "unicode": "e661",
+      "unicode_decimal": 58977
+    },
+    {
+      "icon_id": "19189713",
+      "name": "03 DMS_公司资料",
+      "font_class": "03DMS_gongsiziliao",
+      "unicode": "e662",
+      "unicode_decimal": 58978
+    },
+    {
+      "icon_id": "19189714",
+      "name": "03 DMS_广告管理",
+      "font_class": "03DMS_guanggaoguanli",
+      "unicode": "e663",
+      "unicode_decimal": 58979
+    },
+    {
+      "icon_id": "19189715",
+      "name": "03 DMS_可购规则配置",
+      "font_class": "03DMS_kegouguizepeizhi",
+      "unicode": "e664",
+      "unicode_decimal": 58980
+    },
+    {
+      "icon_id": "19189716",
+      "name": "03 DMS_货补费用池",
+      "font_class": "03DMS_huobufeiyongchi",
+      "unicode": "e665",
+      "unicode_decimal": 58981
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+.cache/
+dist/
+public/crm-system/
+.DS_Store
+__pycache__/
+server/data/*.tmp
+server/data/annotations.json
+.migration-backup/
+.verification/
+MODIFIED_FILE
+DIFF_FILE
+VERIFICATION.txt
+ROLLBACK.sh
+FIGMA_HISTORY_UPDATE.diff

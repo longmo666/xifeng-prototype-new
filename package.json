@@ -1,0 +1,24 @@
+{
+  "name": "xifeng-portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preserve": "node web/crm-system/build.cjs",
+    "prebuild": "node web/crm-system/build.cjs",
+    "serve": "vue-cli-service serve",
+    "serve:shared": "node server/annotations-server.cjs",
+    "build": "vue-cli-service build",
+    "start:shared": "npm run build && npm run serve:shared",
+    "test:navigation": "python3 tests/navigation.py",
+    "test:annotations": "python3 tests/annotations.py"
+  },
+  "dependencies": {
+    "vue": "2.7.16",
+    "vue-router": "3.6.5"
+  },
+  "devDependencies": {
+    "@vue/cli-service": "4.5.19",
+    "copy-webpack-plugin": "5.1.2",
+    "vue-template-compiler": "2.7.16"
+  }
+}

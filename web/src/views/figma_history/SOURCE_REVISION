@@ -1,0 +1,5 @@
+repository=https://github.com/longmo666/xifeng-prototype.git
+commit=359f48be8b953a14618dfd28be2cc6d7a988f23a
+updated_at=2026-12-10
+source_path=figma-make-crm
+miniapp_entries=dealer:mini-dealer-order,sfa:mini-terminal-check,terminal:mini-terminal-rights
