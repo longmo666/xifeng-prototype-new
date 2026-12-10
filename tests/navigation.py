@@ -161,8 +161,18 @@ def verify_configured_pages(page):
             "enableStatusName": "启用",
         }
 
-    def column(parent, code, field, title):
-        return {"id": f"{code}-{field}", "parentCode": parent, "functionCode": code, "field": field, "title": title, "visible": True, "type": "input"}
+    def column(parent, code, field, title, search=False):
+        return {
+            "id": f"{code}-{field}",
+            "parentCode": parent,
+            "functionCode": code,
+            "field": field,
+            "title": title,
+            "visible": True,
+            "type": "input",
+            "formControl": "input",
+            "search": search,
+        }
 
     db = {
         "seq": 100,
@@ -190,7 +200,7 @@ def verify_configured_pages(page):
             column("config_list_manage", "123", "functionName", "菜单名称"),
             column("config_list_manage", "listnexttable", "functionName", "名称"),
             column("config_list_manage", "listnexttable", "functionCode", "编码"),
-            column("custom_page", "custom_list", "orderNo", "订单编号"),
+            column("custom_page", "custom_list", "orderNo", "订单编号", True),
             column("custom_page", "custom_list", "customerName", "客户名称"),
             column("auto_page", "auto_list", "recordCode", "记录编码"),
             column("future_page", "future_list", "futureCode", "未来菜单编码"),
@@ -203,7 +213,18 @@ def verify_configured_pages(page):
         "mdmbutton": [],
         "mdmdictattrconf": [],
         "mdmApprovalConfigController": [],
-        "buttons": [],
+        "buttons": [
+            {
+                "id": "custom-add",
+                "parentCode": "custom_page",
+                "functionCode": "custom_list",
+                "buttonCode": "add",
+                "buttonName": "新增",
+                "buttonType": 0,
+                "visible": "1",
+                "buttonOrder": 1,
+            }
+        ],
         "permissions": [],
         "records": [],
     }
@@ -217,6 +238,18 @@ def verify_configured_pages(page):
     expect(page.locator("main")).to_contain_text("订单编号")
     assert "/custom/orders?functionCode=custom_list" in page.url
     expect(page.locator("main").get_by_text("404", exact=True)).to_have_count(0)
+    search_input = page.locator("main .page-search input").first
+    expect(search_input).to_be_visible()
+    expect(search_input).to_have_attribute("placeholder", "请输入订单编号")
+    page.locator("main .page-toolbar").get_by_role("button", name="新增", exact=True).click()
+    expect(page.get_by_role("dialog")).to_be_visible()
+    dialog = page.get_by_role("dialog")
+    dialog.locator("input").nth(0).fill("ORD-002")
+    dialog.locator("input").nth(1).fill("新增测试客户")
+    dialog.locator("button").filter(has_text="提交").click()
+    expect(page.locator("main")).to_contain_text("ORD-002")
+    page.reload(wait_until="networkidle")
+    expect(page.locator("main")).to_contain_text("ORD-002")
 
     aside.get_by_text("自动路由页", exact=True).click()
     expect(page.locator("main")).to_contain_text("记录编码")

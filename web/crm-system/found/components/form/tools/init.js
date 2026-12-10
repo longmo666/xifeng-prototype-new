@@ -110,10 +110,20 @@ const Init = {
           title: item.title,
         };
       }
-      if (!item.visible) {
+      const explicitlyHidden = item.visible === false
+        || item.visible === 0
+        || item.visible === '0'
+        || item.visible === 'false'
+        || item.visible === 'N';
+      if (explicitlyHidden) {
         v.type = 'hidden';
       }
-      if (item.required) {
+      const required = item.required === true
+        || item.required === 1
+        || item.required === '1'
+        || item.required === 'true'
+        || item.required === 'Y';
+      if (required) {
         v.validate = [
           {
             trigger: validateType[item.type],

@@ -871,7 +871,7 @@ export default {
       this.pageLoading = true;
       const res = await request.post('/mdm/mdmtableconfig/query', params);
       this.pageLoading = false;
-      if (res.result.url && !this.requestUrl) this.requestUrl = res.result.url;
+      this.requestUrl = res.result.url || '';
       // 置空一个对象作为搜索条件双向绑定
       const searchList = {};
       const searchConfig = [];
@@ -915,7 +915,13 @@ export default {
             rowData = this.setColumn(rowData);
             columns.push(rowData);
             // 判断当前字段是否支持搜索
-            if (rowData.search === 'true') {
+            if (
+              rowData.search === true
+              || rowData.search === 1
+              || rowData.search === '1'
+              || rowData.search === 'true'
+              || rowData.search === 'Y'
+            ) {
               searchList[rowData.field] = '';
               // 获取当前字段搜索配置
               let searchItem = await this.setSearchConfig(rowData, i);
@@ -978,7 +984,7 @@ export default {
           name: v.buttonName,
         };
         // 判断是否需要头部按钮
-        if (v.buttonType === '0' && !noTop) {
+        if (String(v.buttonType) === '0' && !noTop) {
           rowData = this.setToolsBtn(rowData);
           // 判断是否是个性设置按钮
           if (v.buttonCode === 'personal_setting') {
@@ -986,7 +992,7 @@ export default {
           } else {
             toolBarConfig.push(rowData);
           }
-        } else if (v.buttonType === '1' && !noCell) {
+        } else if (String(v.buttonType) === '1' && !noCell) {
           rowData = this.setRowBtn(rowData);
           cellBarConfig.push(rowData);
         }

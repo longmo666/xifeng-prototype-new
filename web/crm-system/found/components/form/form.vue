@@ -495,8 +495,9 @@ export default {
         DatePicker: 'change',
         TimePicker: 'change',
       };
-      const code = this.formConfig.code || this.formConfig.type;
-      const buttonCode = (this.formConfig && this.formConfig.buttonCode) || (this.modalConfig && this.modalConfig.config && this.modalConfig.config.buttonCode);
+      const formConfig = this.formConfig || {};
+      const code = formConfig.code || formConfig.type;
+      const buttonCode = formConfig.buttonCode || (this.modalConfig && this.modalConfig.config && this.modalConfig.config.buttonCode);
       rules.forEach((v) => {
         const item = v;
         if (!item) return false;
@@ -642,8 +643,9 @@ export default {
     // 初始化mountedRule数据
     initMountedRuleData(rules) {
       const mountedRule = [];
-      const code = this.formConfig.code || this.formConfig.type;
-      const buttonCode = (this.formConfig && this.formConfig.buttonCode) || (this.modalConfig && this.modalConfig.config && this.modalConfig.config.buttonCode);
+      const formConfig = this.formConfig || {};
+      const code = formConfig.code || formConfig.type;
+      const buttonCode = formConfig.buttonCode || (this.modalConfig && this.modalConfig.config && this.modalConfig.config.buttonCode);
 
       rules.forEach((v) => {
         const item = v;
@@ -785,7 +787,8 @@ export default {
     // 初始化Rule数据
     initMountedRule() {
       this.rule = this.initMountedRuleData(this.rule);
-      if (this.formConfig.buttonCode === 'view' || this.formConfig.code === 'view') {
+      const formConfig = this.formConfig || {};
+      if (formConfig.buttonCode === 'view' || formConfig.code === 'view') {
         setTimeout(() => {
           document.getElementsByClassName('el-icon-delete').forEach((d) => {
             const deleteItem = d;

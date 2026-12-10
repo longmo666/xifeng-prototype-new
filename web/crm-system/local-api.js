@@ -1,6 +1,8 @@
 // Offline transport for the original request wrapper. No request leaves the prototype.
 const KEY = 'xifeng:original-system:v1';
 const copy = value => JSON.parse(JSON.stringify(value));
+const enabled = value => value === true || value === 1 || value === '1' || value === 'true' || value === 'Y';
+const disabled = value => value === false || value === 0 || value === '0' || value === 'false' || value === 'N';
 const menu = (functionCode, functionName, parentCode = '', functionUrl = '', order = 0) => ({
   id: functionCode, functionCode, functionName, parentCode, functionUrl, functionOrder: order,
   functionLevel: parentCode ? '1' : '0', functionModule: 'system', pageConfig: 'Y', menuConfig: 'Y',
@@ -43,6 +45,35 @@ function configuredFunctionUrl(db, item) {
   const params = new URLSearchParams(query);
   if (!params.has('functionCode') && !params.has('function_code')) params.set('functionCode', template.functionCode);
   return `${pathname}?${params.toString()}`;
+}
+
+function configuredButton(raw, owner, functionCode) {
+  const code = raw.buttonCode || '';
+  const isAdd = code.includes('add');
+  const isEdit = code.includes('edit');
+  const isDelete = code.includes('delete');
+  const isModal = isAdd || isEdit || code.includes('view');
+  const prefix = `/prototype-data/${encodeURIComponent(owner || 'page')}`;
+  return {
+    ...raw,
+    parentCode: raw.parentCode || owner,
+    functionCode: raw.functionCode || functionCode,
+    buttonType: String(raw.buttonType == null ? (isEdit || isDelete ? '1' : '0') : raw.buttonType),
+    buttonOperationType: String(raw.buttonOperationType || (isModal ? '3' : isDelete ? '2' : '1')),
+    doCode: raw.doCode || (isModal ? functionCode : ''),
+    apiUrl: raw.apiUrl || (isAdd ? `${prefix}/save` : isEdit ? `${prefix}/update` : isDelete ? `${prefix}/delete` : ''),
+    queryUrl: raw.queryUrl || (isEdit ? `${prefix}/query` : ''),
+    visible: !disabled(raw.visible),
+  };
+}
+
+function configuredFormField(field) {
+  return {
+    ...field,
+    type: field.formControl || field.type || 'input',
+    visible: field.visible == null ? true : enabled(field.visible),
+    required: enabled(field.required),
+  };
 }
 
 function seed() {
@@ -119,8 +150,19 @@ function handle(db, resource, action, p, menuCode) {
   if (resource === 'mdmtableconfig') {
     const template = db.mdmfunctionsub.find(isTemplate);
     const fields = db.mdmcolumnconfig.filter(isTemplate);
-    if (action === 'form/query') return fields;
-    return { column: fields, buttonVos: db.buttons.filter(b => isTemplate(b) && b.visible !== false).sort((a,b) => a.buttonOrder-b.buttonOrder), url: template && template.apiUrl };
+    if (action === 'form/query') return fields.map(configuredFormField);
+    return {
+      column: fields.map(field => ({
+        ...field,
+        search: enabled(field.search) ? 'true' : 'false',
+        visible: field.visible == null ? true : !disabled(field.visible),
+      })),
+      buttonVos: db.buttons
+        .filter(b => isTemplate(b) && !disabled(b.visible))
+        .map(b => configuredButton(b, owner, fc))
+        .sort((a,b) => Number(a.buttonOrder || 0) - Number(b.buttonOrder || 0)),
+      url: (template && template.apiUrl) || `/prototype-data/${encodeURIComponent(owner || 'page')}/list`,
+    };
   }
   if (resource === 'mdmfunction' && ['tree','pageEngineTree','allFunctionTree'].includes(action)) {
     return tree(rows.filter(matches), 'functionCode', 'parentCode');
@@ -143,8 +185,9 @@ function handle(db, resource, action, p, menuCode) {
   if (resource === 'mdmfunctionsub' && action === 'buttonList') return db.buttons.filter(isTemplate);
   if (resource === 'mdmfunctionsub' && action === 'buttonQuery') return pick(db.buttons);
   if (resource === 'mdmfunctionsub' && action === 'buttonSetUp') {
+    const normalized = configuredButton(p, owner, fc);
     const old = pick(db.buttons) || db.buttons.find(b => isTemplate(b) && b.buttonCode === p.buttonCode);
-    if (old) Object.assign(old,p); else db.buttons.push({ ...p, id: String(++db.seq) });
+    if (old) Object.assign(old, normalized); else db.buttons.push({ ...normalized, id: String(++db.seq) });
     return true;
   }
   if (resource === 'mdmfunctionsub' && action === 'buttonRemove') {
@@ -154,7 +197,30 @@ function handle(db, resource, action, p, menuCode) {
   if (resource === 'mdmfunctionsub' && action === 'objList') return db.permissions.filter(isTemplate);
   if (resource === 'mdmfunctionsub' && action === 'saveObj') { db.permissions = db.permissions.filter(r => !isTemplate(r)).concat(p.mdmPermissionObjRespVos.map(r => ({ ...r, parentCode: owner, functionCode: fc }))); return true; }
   if (!Array.isArray(rows) && menuCode) {
-    const scoped = db.records.filter(row => !row.functionCode || row.functionCode === menuCode);
+    const actionParts = action.split('/').filter(Boolean);
+    const actionName = actionParts.pop() || '';
+    const dataScope = resource === 'prototype-data' && actionParts.length
+      ? decodeURIComponent(actionParts[0])
+      : menuCode;
+    const scoped = db.records.filter(row => !row.functionCode || row.functionCode === dataScope);
+    if (['save', 'add', 'create'].includes(actionName)) {
+      db.records.push({ ...p, id: p.id || String(++db.seq), functionCode: dataScope });
+      return true;
+    }
+    if (['update', 'edit'].includes(actionName)) {
+      const target = db.records.find(row => String(row.id) === String(p.id) && row.functionCode === dataScope);
+      if (!target) throw Error('记录不存在');
+      Object.assign(target, p, { functionCode: dataScope });
+      return true;
+    }
+    if (['delete', 'remove'].includes(actionName)) {
+      const ids = [].concat(p.ids || p.id || p).map(value => String(typeof value === 'object' ? value.id : value));
+      db.records = db.records.filter(row => row.functionCode !== dataScope || !ids.includes(String(row.id)));
+      return true;
+    }
+    if (['query', 'detail', 'queryForUpdate'].includes(actionName)) {
+      return scoped.find(row => String(row.id) === String(p.id)) || {};
+    }
     const result = scoped.filter(matches);
     if (p.pageNum || p.pageSize || /(^|\/)(list|page|search)$/i.test(action)) {
       const pageNum = Number(p.pageNum || p.page || 1);
@@ -213,7 +279,8 @@ export async function adapter(config) {
   try {
     const db = read();
     const headers = config.headers || {};
-    const menuCode = headers.functionCode || headers.functioncode || headers.menuCode;
+    const readHeader = name => (typeof headers.get === 'function' ? headers.get(name) : headers[name]);
+    const menuCode = readHeader('menuCode') || readHeader('functionCode') || readHeader('functioncode');
     const result = handle(db,resource,action,p,menuCode);
     if (result === true) {
       localStorage.setItem(KEY,JSON.stringify(db));
